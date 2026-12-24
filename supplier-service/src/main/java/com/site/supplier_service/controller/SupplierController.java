@@ -1,7 +1,10 @@
 package com.site.supplier_service.controller;
 
+import com.site.supplier_service.dto.SupplierRequestDTO;
+import com.site.supplier_service.dto.SupplierResponseDTO;
 import com.site.supplier_service.model.Supplier;
 import com.site.supplier_service.service.SupplierService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -10,7 +13,6 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/suppliers")
 public class SupplierController {
-
     private final SupplierService service;
 
     public SupplierController(SupplierService service) {
@@ -18,23 +20,23 @@ public class SupplierController {
     }
 
     @PostMapping
-    public Supplier addSupplier(@RequestBody Supplier supplier) {
-        return service.addSupplier(supplier);
+    public SupplierResponseDTO addSupplier(@Valid @RequestBody SupplierRequestDTO supplierDTO) {
+        return service.addSupplier(supplierDTO);
     }
 
     @GetMapping
-    public List<Supplier> getAllSuppliers() {
+    public List<SupplierResponseDTO> getAllSuppliers() {
         return service.getAllSuppliers();
     }
 
     @GetMapping("/{id}")
-    public Optional<Supplier> getSupplierById(@PathVariable Long id) {
+    public SupplierResponseDTO getSupplierById(@PathVariable Long id) {
         return service.getSupplierById(id);
     }
 
     @PutMapping("/{id}")
-    public Supplier updateSupplier(@PathVariable Long id, @RequestBody Supplier supplier) {
-        return service.updateSupplier(id, supplier);
+    public SupplierResponseDTO updateSupplier(@PathVariable Long id, @Valid @RequestBody SupplierRequestDTO supplierDTO) {
+        return service.updateSupplier(id, supplierDTO);
     }
 
     @DeleteMapping("/{id}")

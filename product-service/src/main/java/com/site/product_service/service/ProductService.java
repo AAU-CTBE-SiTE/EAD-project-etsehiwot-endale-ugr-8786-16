@@ -1,11 +1,12 @@
 package com.site.product_service.service;
 
+import com.site.product_service.dto.ProductRequestDTO;
+import com.site.product_service.dto.ProductResponseDTO;
 import com.site.product_service.model.Product;
 import com.site.product_service.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ProductService {
@@ -15,31 +16,52 @@ public class ProductService {
         this.repository = repository;
     }
 
-    public Product addProduct(Product product) {
-        return repository.save(product);
+    public ProductResponseDTO addProduct(ProductRequestDTO productDTO) {
+        Product product = new Product();
+        product.setName(productDTO.getName());
+        product.setDescription(productDTO.getDescription());
+        product.setPrice(productDTO.getPrice());
+        product.setQuantity(productDTO.getQuantity());
+        product.setCategoryId(productDTO.getCategoryId());
+        product.setSupplierId(productDTO.getSupplierId());
+        product.setSource(productDTO.getSource());
+        product.setStatus(productDTO.getStatus());
+        Product savedProduct = repository.save(product);
+
+        return convertToDTO(savedProduct);
     }
 
-    public List<Product> getAllProducts() {
-        return repository.findAll();
+    public List<ProductResponseDTO> getAllProducts() {
+        return repository.findAll()
+                .stream()
+                .map(this::convertToDTO)
+                .toList();
     }
 
-    public Optional<Product> getProductById(Long id) {
-        return repository.findById(id);
+    public ProductResponseDTO getProductById(Long id) {
+
+        Product product = repository.findById(id)
+
+                .orElseThrow(() -> new RuntimeException("Product not found"));
+
+        return convertToDTO(product);
+
     }
 
-    public Product updateProduct(Long id, Product product) {
+    public ProductResponseDTO updateProduct(Long id, ProductRequestDTO productDTO) {
         Product existingProduct = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Product not found"));
-        existingProduct.setName(product.getName());
-        existingProduct.setDescription(product.getDescription());
-        existingProduct.setPrice(product.getPrice());
-        existingProduct.setQuantity(product.getQuantity());
-        existingProduct.setCategoryId(product.getCategoryId());
-        existingProduct.setSupplierId(product.getSupplierId());
-        existingProduct.setSource(product.getSource());
-        existingProduct.setStatus(product.getStatus());
+        existingProduct.setName(productDTO.getName());
+        existingProduct.setDescription(productDTO.getDescription());
+        existingProduct.setPrice(productDTO.getPrice());
+        existingProduct.setQuantity(productDTO.getQuantity());
+        existingProduct.setCategoryId(productDTO.getCategoryId());
+        existingProduct.setSupplierId(productDTO.getSupplierId());
+        existingProduct.setSource(productDTO.getSource());
+        existingProduct.setStatus(productDTO.getStatus());
+        Product updatedProduct = repository.save(existingProduct);
 
-        return repository.save(existingProduct);
+        return convertToDTO(updatedProduct);
     }
 
     public void deleteProduct(Long id) {
@@ -47,5 +69,20 @@ public class ProductService {
             throw new RuntimeException("Product not found");
         }
         repository.deleteById(id);
+    }
+
+    private ProductResponseDTO convertToDTO(Product product) {
+        ProductResponseDTO responseDTO = new ProductResponseDTO();
+        responseDTO.setId(product.getId());
+        responseDTO.setName(product.getName());
+        responseDTO.setDescription(product.getDescription());
+        responseDTO.setPrice(product.getPrice());
+        responseDTO.setQuantity(product.getQuantity());
+        responseDTO.setCategoryId(product.getCategoryId());
+        responseDTO.setSupplierId(product.getSupplierId());
+        responseDTO.setSource(product.getSource());
+        responseDTO.setStatus(product.getStatus());
+
+        return responseDTO;
     }
 }

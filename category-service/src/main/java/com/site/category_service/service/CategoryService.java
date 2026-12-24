@@ -1,11 +1,12 @@
 package com.site.category_service.service;
 
+import com.site.category_service.dto.CategoryRequestDTO;
+import com.site.category_service.dto.CategoryResponseDTO;
 import com.site.category_service.model.Category;
 import com.site.category_service.repository.CategoryRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class CategoryService {
@@ -15,25 +16,37 @@ public class CategoryService {
         this.repository = repository;
     }
 
-    public Category addCategory(Category category) {
-        return repository.save(category);
+    public CategoryResponseDTO addCategory(CategoryRequestDTO categoryDTO) {
+        Category category = new Category();
+        category.setName(categoryDTO.getName());
+        category.setDescription(categoryDTO.getDescription());
+        Category savedCategory = repository.save(category);
+        return convertToDTO(savedCategory);
     }
 
-    public List<Category> getAllCategories() {
-        return repository.findAll();
+    public List<CategoryResponseDTO> getAllCategories() {
+        return repository.findAll()
+                .stream()
+                .map(this::convertToDTO)
+                .toList();
     }
 
-    public Optional<Category> getCategoryById(Long id) {
-        return repository.findById(id);
+    public CategoryResponseDTO getCategoryById(Long id) {
+        Category category = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Category not found"));
+        return convertToDTO(category);
+
     }
 
-    public Category updateCategory(Long id, Category category) {
+    public CategoryResponseDTO updateCategory(Long id, CategoryRequestDTO categoryDTO) {
         Category existingCategory = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Category not found"));
-        existingCategory.setName(category.getName());
-        existingCategory.setDescription(category.getDescription());
+        existingCategory.setName(categoryDTO.getName());
+        existingCategory.setDescription(categoryDTO.getDescription());
+        Category updatedCategory = repository.save(existingCategory);
 
-        return repository.save(existingCategory);
+        return convertToDTO(updatedCategory);
+
     }
 
     public void deleteCategory(Long id) {
@@ -41,5 +54,14 @@ public class CategoryService {
             throw new RuntimeException("Category not found");
         }
         repository.deleteById(id);
+    }
+
+    private CategoryResponseDTO convertToDTO(Category category) {
+        CategoryResponseDTO responseDTO = new CategoryResponseDTO();
+        responseDTO.setId(category.getId());
+        responseDTO.setName(category.getName());
+        responseDTO.setDescription(category.getDescription());
+
+        return responseDTO;
     }
 }

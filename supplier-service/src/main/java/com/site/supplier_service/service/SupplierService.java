@@ -1,5 +1,7 @@
 package com.site.supplier_service.service;
 
+import com.site.supplier_service.dto.SupplierRequestDTO;
+import com.site.supplier_service.dto.SupplierResponseDTO;
 import com.site.supplier_service.model.Supplier;
 import com.site.supplier_service.repository.SupplierRepository;
 import org.springframework.stereotype.Service;
@@ -9,35 +11,48 @@ import java.util.Optional;
 
 @Service
 public class SupplierService {
-
     private final SupplierRepository repository;
 
     public SupplierService(SupplierRepository repository) {
         this.repository = repository;
     }
 
-    public Supplier addSupplier(Supplier supplier) {
-        return repository.save(supplier);
+    public SupplierResponseDTO addSupplier(SupplierRequestDTO supplierDTO) {
+        Supplier supplier = new Supplier();
+        supplier.setName(supplierDTO.getName());
+        supplier.setEmail(supplierDTO.getEmail());
+        supplier.setPhone(supplierDTO.getPhone());
+        supplier.setAddress(supplierDTO.getAddress());
+        supplier.setCountry(supplierDTO.getCountry());
+        Supplier savedSupplier = repository.save(supplier);
+
+        return convertToDTO(savedSupplier);
     }
 
-    public List<Supplier> getAllSuppliers() {
-        return repository.findAll();
+    public List<SupplierResponseDTO> getAllSuppliers() {
+        return repository.findAll()
+                .stream()
+                .map(this::convertToDTO)
+                .toList();
     }
 
-    public Optional<Supplier> getSupplierById(Long id) {
-        return repository.findById(id);
+    public SupplierResponseDTO getSupplierById(Long id) {
+        Supplier supplier = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Supplier not found"));
+        return convertToDTO(supplier);
     }
 
-    public Supplier updateSupplier(Long id, Supplier supplier) {
+    public SupplierResponseDTO updateSupplier(Long id, SupplierRequestDTO supplierDTO) {
         Supplier existingSupplier = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Supplier not found"));
-        existingSupplier.setName(supplier.getName());
-        existingSupplier.setEmail(supplier.getEmail());
-        existingSupplier.setPhone(supplier.getPhone());
-        existingSupplier.setAddress(supplier.getAddress());
-        existingSupplier.setCountry(supplier.getCountry());
+        existingSupplier.setName(supplierDTO.getName());
+        existingSupplier.setEmail(supplierDTO.getEmail());
+        existingSupplier.setPhone(supplierDTO.getPhone());
+        existingSupplier.setAddress(supplierDTO.getAddress());
+        existingSupplier.setCountry(supplierDTO.getCountry());
+        Supplier updatedSupplier = repository.save(existingSupplier);
 
-        return repository.save(existingSupplier);
+        return convertToDTO(updatedSupplier);
     }
 
     public void deleteSupplier(Long id) {
@@ -45,5 +60,17 @@ public class SupplierService {
             throw new RuntimeException("Supplier not found");
         }
         repository.deleteById(id);
+    }
+
+    private SupplierResponseDTO convertToDTO(Supplier supplier) {
+        SupplierResponseDTO responseDTO = new SupplierResponseDTO();
+        responseDTO.setId(supplier.getId());
+        responseDTO.setName(supplier.getName());
+        responseDTO.setEmail(supplier.getEmail());
+        responseDTO.setPhone(supplier.getPhone());
+        responseDTO.setAddress(supplier.getAddress());
+        responseDTO.setCountry(supplier.getCountry());
+
+        return responseDTO;
     }
 }

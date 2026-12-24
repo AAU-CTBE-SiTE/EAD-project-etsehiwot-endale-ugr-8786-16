@@ -1,0 +1,17 @@
+package com.site.product_service.dto;
+
+import lombok.Data;
+
+@Data
+public class ProductResponseDTO {
+    private Long id;
+
+    private String name;
+    private String description;
+    private Double price;
+    private Integer quantity;
+    private Long categoryId;
+    private Long supplierId;
+    private String source;
+    private String status;
+}

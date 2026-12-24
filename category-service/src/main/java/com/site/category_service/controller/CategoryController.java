@@ -1,11 +1,12 @@
 package com.site.category_service.controller;
 
-import com.site.category_service.model.Category;
+import com.site.category_service.dto.CategoryRequestDTO;
+import com.site.category_service.dto.CategoryResponseDTO;
 import com.site.category_service.service.CategoryService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/categories")
@@ -17,23 +18,23 @@ public class CategoryController {
     }
 
     @PostMapping
-    public Category addCategory(@RequestBody Category category) {
-        return service.addCategory(category);
+    public CategoryResponseDTO addCategory(@Valid @RequestBody CategoryRequestDTO categoryDTO) {
+        return service.addCategory(categoryDTO);
     }
 
     @GetMapping
-    public List<Category> getAllCategories() {
+    public List<CategoryResponseDTO> getAllCategories() {
         return service.getAllCategories();
     }
 
     @GetMapping("/{id}")
-    public Optional<Category> getCategoryById(@PathVariable Long id) {
+    public CategoryResponseDTO getCategoryById(@PathVariable Long id) {
         return service.getCategoryById(id);
     }
 
     @PutMapping("/{id}")
-    public Category updateCategory(@PathVariable Long id, @RequestBody Category category) {
-        return service.updateCategory(id, category);
+    public CategoryResponseDTO updateCategory(@PathVariable Long id, @Valid @RequestBody CategoryRequestDTO categoryDTO) {
+        return service.updateCategory(id, categoryDTO);
     }
 
     @DeleteMapping("/{id}")

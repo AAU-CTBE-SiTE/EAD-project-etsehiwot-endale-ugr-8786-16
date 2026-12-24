@@ -1,16 +1,16 @@
 package com.site.product_service.controller;
 
-import com.site.product_service.model.Product;
+import com.site.product_service.dto.ProductRequestDTO;
+import com.site.product_service.dto.ProductResponseDTO;
 import com.site.product_service.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/products")
 public class ProductController {
-
     private final ProductService service;
 
     public ProductController(ProductService service) {
@@ -18,23 +18,23 @@ public class ProductController {
     }
 
     @PostMapping
-    public Product addProduct(@RequestBody Product product) {
-        return service.addProduct(product);
+    public ProductResponseDTO addProduct(@Valid @RequestBody ProductRequestDTO productDTO) {
+        return service.addProduct(productDTO);
     }
 
     @GetMapping
-    public List<Product> getAllProducts() {
+    public List<ProductResponseDTO> getAllProducts() {
         return service.getAllProducts();
     }
 
     @GetMapping("/{id}")
-    public Optional<Product> getProductById(@PathVariable Long id) {
+    public ProductResponseDTO getProductById(@PathVariable Long id) {
         return service.getProductById(id);
     }
 
     @PutMapping("/{id}")
-    public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
-        return service.updateProduct(id, product);
+    public ProductResponseDTO updateProduct(@PathVariable Long id, @Valid @RequestBody ProductRequestDTO productDTO) {
+        return service.updateProduct(id, productDTO);
     }
 
     @DeleteMapping("/{id}")
