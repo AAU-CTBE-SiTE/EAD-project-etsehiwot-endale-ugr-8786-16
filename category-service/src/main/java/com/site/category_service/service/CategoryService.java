@@ -5,6 +5,7 @@ import com.site.category_service.dto.CategoryResponseDTO;
 import com.site.category_service.model.Category;
 import com.site.category_service.repository.CategoryRepository;
 import org.springframework.stereotype.Service;
+import com.site.category_service.exception.ResourceNotFoundException;
 
 import java.util.List;
 
@@ -33,14 +34,14 @@ public class CategoryService {
 
     public CategoryResponseDTO getCategoryById(Long id) {
         Category category = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Category not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found with ID: " + id));
         return convertToDTO(category);
 
     }
 
     public CategoryResponseDTO updateCategory(Long id, CategoryRequestDTO categoryDTO) {
         Category existingCategory = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Category not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found with ID: " + id));
         existingCategory.setName(categoryDTO.getName());
         existingCategory.setDescription(categoryDTO.getDescription());
         Category updatedCategory = repository.save(existingCategory);
@@ -51,7 +52,7 @@ public class CategoryService {
 
     public void deleteCategory(Long id) {
         if (!repository.existsById(id)) {
-            throw new RuntimeException("Category not found");
+            throw new ResourceNotFoundException("Category not found with ID: " + id);
         }
         repository.deleteById(id);
     }

@@ -5,6 +5,7 @@ import com.site.supplier_service.dto.SupplierResponseDTO;
 import com.site.supplier_service.model.Supplier;
 import com.site.supplier_service.repository.SupplierRepository;
 import org.springframework.stereotype.Service;
+import com.site.supplier_service.exception.ResourceNotFoundException;
 
 import java.util.List;
 import java.util.Optional;
@@ -38,13 +39,13 @@ public class SupplierService {
 
     public SupplierResponseDTO getSupplierById(Long id) {
         Supplier supplier = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Supplier not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Supplier not found with ID: " + id));
         return convertToDTO(supplier);
     }
 
     public SupplierResponseDTO updateSupplier(Long id, SupplierRequestDTO supplierDTO) {
         Supplier existingSupplier = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Supplier not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Supplier not found with ID: " + id));
         existingSupplier.setName(supplierDTO.getName());
         existingSupplier.setEmail(supplierDTO.getEmail());
         existingSupplier.setPhone(supplierDTO.getPhone());
@@ -57,7 +58,7 @@ public class SupplierService {
 
     public void deleteSupplier(Long id) {
         if (!repository.existsById(id)) {
-            throw new RuntimeException("Supplier not found");
+            throw new ResourceNotFoundException("Supplier not found with ID: " + id);
         }
         repository.deleteById(id);
     }

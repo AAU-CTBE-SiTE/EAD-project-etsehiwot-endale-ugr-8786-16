@@ -5,6 +5,7 @@ import com.site.product_service.dto.ProductResponseDTO;
 import com.site.product_service.model.Product;
 import com.site.product_service.repository.ProductRepository;
 import org.springframework.stereotype.Service;
+import com.site.product_service.exception.ResourceNotFoundException;
 
 import java.util.List;
 
@@ -39,18 +40,16 @@ public class ProductService {
     }
 
     public ProductResponseDTO getProductById(Long id) {
-
         Product product = repository.findById(id)
-
-                .orElseThrow(() -> new RuntimeException("Product not found"));
-
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Product not found with ID: " + id));
         return convertToDTO(product);
-
     }
 
     public ProductResponseDTO updateProduct(Long id, ProductRequestDTO productDTO) {
         Product existingProduct = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Product not found"));
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Product not found with ID: " + id));
         existingProduct.setName(productDTO.getName());
         existingProduct.setDescription(productDTO.getDescription());
         existingProduct.setPrice(productDTO.getPrice());
@@ -66,7 +65,7 @@ public class ProductService {
 
     public void deleteProduct(Long id) {
         if (!repository.existsById(id)) {
-            throw new RuntimeException("Product not found");
+            throw new ResourceNotFoundException("Product not found with ID: " + id);
         }
         repository.deleteById(id);
     }
