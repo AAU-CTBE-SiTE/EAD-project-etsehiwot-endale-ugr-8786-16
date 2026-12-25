@@ -14,11 +14,17 @@ Backend Services
 
 Technologies
 
-* Java
+* Java 21
 * Spring Boot
-* Spring Data
+* Spring Web
+* Spring Data JPA
+* Hibernate
 * MySQL
 * Maven
+* Lombok
+* Jakarta Bean Validation
+* Postman
+* Git and GitHub
 
 DTOs and Validation
 
@@ -27,6 +33,15 @@ The backend uses Data Transfer Objects (DTOs) to handle API requests and separat
 * Request DTOs are used to receive client data.
 * Bean Validation annotations are used to validate incoming data.
 * Incoming DTOs are validated using @Valid.
+
+Exception Handling
+
+The backend uses centralized exception handling to manage application errors.
+
+* @RestControllerAdvice handles exceptions across controllers.
+* Custom ResourceNotFoundException handles resources that cannot be found.
+* Spring ProblemDetail provides structured error responses.
+* Validation and other application errors return appropriate HTTP status codes.
   
 Configuration
 
