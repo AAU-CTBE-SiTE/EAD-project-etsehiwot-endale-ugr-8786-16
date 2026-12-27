@@ -42,7 +42,15 @@ The backend uses centralized exception handling to manage application errors.
 * Custom ResourceNotFoundException handles resources that cannot be found.
 * Spring ProblemDetail provides structured error responses.
 * Validation and other application errors return appropriate HTTP status codes.
-  
+
+Inter-Service Communication
+
+Product Service communicates with Category Service and Supplier Service using Spring RestClient.
+
+* Checks whether category and supplier IDs exist before creating or updating a product.
+* Handles unavailable dependent services using custom exception handling.
+* Uses connection and read timeouts for service requests.  
+
 Configuration
 
 The application uses environment variables for database credentials and other sensitive configuration.

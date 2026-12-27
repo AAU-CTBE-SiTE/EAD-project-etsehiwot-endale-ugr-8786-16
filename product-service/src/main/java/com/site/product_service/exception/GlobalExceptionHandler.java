@@ -8,6 +8,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import com.site.product_service.exception.DependencyServiceException;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -63,6 +64,16 @@ public class GlobalExceptionHandler {
         problem.setTitle("Database Conflict");
 
         return ResponseEntity.status(HttpStatus.CONFLICT).body(problem);
+    }
+
+    @ExceptionHandler(DependencyServiceException.class)
+    public ResponseEntity<ProblemDetail> handleDependencyError(DependencyServiceException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
+        problem.setTitle("Dependent Service Unavailable");
+
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(problem);
     }
 
     @ExceptionHandler(Exception.class)
