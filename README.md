@@ -12,10 +12,25 @@ Backend Services
 * Product Service
 * Category Service
 
+Service Discovery
+
+The application uses Netflix Eureka Server for service discovery.
+
+* Category, Supplier, and Product services register with Eureka.
+* Eureka maintains the registry of available services.
+
+API Gateway
+
+The application uses Spring Cloud Gateway as a single entry point for client requests.
+
+* Routes requests to the appropriate backend service.
+* Uses Eureka service discovery and load balancing to locate services.
 Technologies
 
 * Java 21
 * Spring Boot
+* Spring Cloud Netflix Eureka
+* Spring Cloud Gateway
 * Spring Web
 * Spring Data JPA
 * Hibernate
@@ -23,6 +38,7 @@ Technologies
 * Maven
 * Lombok
 * Jakarta Bean Validation
+* Spring RestClient
 * Postman
 * Git and GitHub
 
