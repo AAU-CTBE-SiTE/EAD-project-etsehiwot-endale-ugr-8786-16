@@ -25,12 +25,22 @@ The application uses Spring Cloud Gateway as a single entry point for client req
 
 * Routes requests to the appropriate backend service.
 * Uses Eureka service discovery and load balancing to locate services.
+
+Config Server
+
+The application uses Spring Cloud Config Server to centralize configuration.
+
+* Retrieves configuration from a separate GitHub repository.
+* Provides shared and service-specific configuration to the backend services.
+
+
 Technologies
 
 * Java 21
 * Spring Boot
 * Spring Cloud Netflix Eureka
 * Spring Cloud Gateway
+* Spring Cloud Config
 * Spring Web
 * Spring Data JPA
 * Hibernate
@@ -66,6 +76,16 @@ Product Service communicates with Category Service and Supplier Service using Sp
 * Checks whether category and supplier IDs exist before creating or updating a product.
 * Handles unavailable dependent services using custom exception handling.
 * Uses connection and read timeouts for service requests.  
+
+Product Inventory Operations
+
+Product Service supports inventory and sales operations.
+
+* Restocks products by increasing available quantity.
+* Records sales by decreasing available quantity.
+* Prevents sales when stock is insufficient.
+* Deactivates products to prevent them from being sold.
+* Reactivates inactive products to make them available for sale again.
 
 Configuration
 

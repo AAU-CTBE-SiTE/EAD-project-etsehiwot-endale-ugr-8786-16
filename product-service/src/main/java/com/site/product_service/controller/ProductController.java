@@ -37,6 +37,26 @@ public class ProductController {
         return service.updateProduct(id, productDTO);
     }
 
+    @PutMapping("/{id}/restock")
+    public ProductResponseDTO restockProduct(@PathVariable Long id, @RequestParam Integer quantity) {
+        return service.restockProduct(id, quantity);
+    }
+
+    @PutMapping("/{id}/sell")
+    public ProductResponseDTO recordSale(@PathVariable Long id, @RequestParam Integer quantity) {
+        return service.recordSale(id, quantity);
+    }
+
+    @PutMapping("/{id}/deactivate")
+    public ProductResponseDTO deactivateProduct(@PathVariable Long id) {
+        return service.deactivateProduct(id);
+    }
+
+    @PutMapping("/{id}/activate")
+    public ProductResponseDTO activateProduct(@PathVariable Long id) {
+        return service.activateProduct(id);
+    }
+
     @DeleteMapping("/{id}")
     public String deleteProduct(@PathVariable Long id) {
         service.deleteProduct(id);

@@ -122,7 +122,60 @@ public class ProductService {
         }
     }
 
-        private ProductResponseDTO convertToDTO(Product product) {
+
+    public ProductResponseDTO restockProduct(Long id, Integer quantity) {
+        Product product = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + id));
+
+        if (quantity == null || quantity <= 0) {
+            throw new IllegalArgumentException("Restock quantity must be greater than zero.");
+        }
+        product.setQuantity(product.getQuantity() + quantity);
+
+        return convertToDTO(repository.save(product));
+    }
+
+
+    public ProductResponseDTO recordSale(Long id, Integer quantity) {
+        Product product = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + id));
+
+        if (!"Active".equalsIgnoreCase(product.getStatus())) {
+            throw new IllegalArgumentException(
+                    "Cannot sell an inactive product.");
+        }
+        if (quantity == null || quantity <= 0) {
+            throw new IllegalArgumentException(
+                    "Sale quantity must be greater than zero.");
+        }
+        if (product.getQuantity() < quantity) {
+            throw new IllegalArgumentException(
+                    "Insufficient stock available.");
+        }
+        product.setQuantity(product.getQuantity() - quantity);
+
+        return convertToDTO(repository.save(product));
+    }
+
+
+    public ProductResponseDTO deactivateProduct(Long id) {
+        Product product = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + id));
+        product.setStatus("Inactive");
+
+        return convertToDTO(repository.save(product));
+    }
+
+    public ProductResponseDTO activateProduct(Long id) {
+        Product product = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + id));
+        product.setStatus("Active");
+
+        return convertToDTO(repository.save(product));
+    }
+
+
+    private ProductResponseDTO convertToDTO(Product product) {
         ProductResponseDTO responseDTO = new ProductResponseDTO();
         responseDTO.setId(product.getId());
         responseDTO.setName(product.getName());
