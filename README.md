@@ -11,6 +11,7 @@ Backend Services
 * Supplier Service
 * Product Service
 * Category Service
+* Auth Service
 
 Service Discovery
 
@@ -48,6 +49,8 @@ Technologies
 * Maven
 * Lombok
 * Jakarta Bean Validation
+* JWT (JSON Web Tokens)
+* BCrypt Password Encoder
 * Spring RestClient
 * Postman
 * Git and GitHub
@@ -86,6 +89,19 @@ Product Service supports inventory and sales operations.
 * Prevents sales when stock is insufficient.
 * Deactivates products to prevent them from being sold.
 * Reactivates inactive products to make them available for sale again.
+
+Authentication and Authorization
+
+Spring Security and JWT are used to secure the application.
+
+* Users can register and log in through the Auth Service.
+* Passwords are encrypted using BCrypt.
+* JWT tokens are generated after successful registration or login.
+* The application supports two roles: ADMIN and STAFF.
+* ADMIN users can manage products, suppliers, and categories.
+* STAFF users can view products and perform permitted inventory operations, such as restocking and recording sales.
+* Protected endpoints validate JWT tokens before allowing access.
+
 
 Configuration
 
